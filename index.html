@@ -1,0 +1,873 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AI Tools for Logo Design | Slot 8 | Guru Nanak College</title>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=Syne:wght@700;800;900&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#07070f;
+  --card:#0f0f1c;
+  --card2:#161628;
+  --border:#22223a;
+  --v1:#8b5cf6;--v1g:rgba(139,92,246,.15);
+  --v2:#06b6d4;--v2g:rgba(6,182,212,.15);
+  --v3:#f59e0b;--v3g:rgba(245,158,11,.15);
+  --v4:#ec4899;--v4g:rgba(236,72,153,.15);
+  --text:#f0f0ff;--muted:#7878a0;
+  --dsp:'Syne',sans-serif;
+  --body:'Space Grotesk',sans-serif;
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--text);font-family:var(--body);overflow-x:hidden}
+
+/* starfield */
+body::before{content:'';position:fixed;inset:0;
+  background:
+    radial-gradient(1px 1px at 8% 12%,rgba(255,255,255,.3) 0%,transparent 100%),
+    radial-gradient(1px 1px at 22% 65%,rgba(255,255,255,.2) 0%,transparent 100%),
+    radial-gradient(1px 1px at 45% 30%,rgba(255,255,255,.25) 0%,transparent 100%),
+    radial-gradient(1px 1px at 68% 80%,rgba(255,255,255,.2) 0%,transparent 100%),
+    radial-gradient(1px 1px at 88% 18%,rgba(255,255,255,.28) 0%,transparent 100%),
+    radial-gradient(1px 1px at 75% 55%,rgba(255,255,255,.18) 0%,transparent 100%),
+    radial-gradient(2px 2px at 35% 75%,rgba(139,92,246,.5) 0%,transparent 100%),
+    radial-gradient(2px 2px at 82% 40%,rgba(6,182,212,.5) 0%,transparent 100%);
+  pointer-events:none;z-index:0}
+
+/* ── NAV ── */
+nav{position:fixed;top:0;left:0;right:0;z-index:200;
+  display:flex;align-items:center;justify-content:space-between;
+  padding:.9rem 2rem;
+  background:rgba(7,7,15,.9);backdrop-filter:blur(16px);
+  border-bottom:1px solid var(--border)}
+.nl{font-family:var(--dsp);font-size:1rem;
+  background:linear-gradient(90deg,var(--v1),var(--v2));
+  -webkit-background-clip:text;-webkit-text-fill-color:transparent}
+.ntags{display:flex;gap:.6rem}
+.ntag{font-size:.72rem;padding:.25rem .75rem;border-radius:99px;
+  border:1px solid var(--border);color:var(--muted)}
+.nlinks{display:flex;gap:1.4rem;list-style:none}
+.nlinks a{color:var(--muted);text-decoration:none;font-size:.82rem;transition:color .2s}
+.nlinks a:hover{color:var(--text)}
+
+/* ── SECTION BASE ── */
+section{position:relative;z-index:1}
+.wrap{max-width:1100px;margin:0 auto;padding:0 1.5rem}
+
+/* ── HERO ── */
+.hero{min-height:100vh;display:flex;flex-direction:column;
+  align-items:center;justify-content:center;text-align:center;
+  padding:8rem 1.5rem 4rem;overflow:hidden}
+.hero-orb{position:absolute;width:700px;height:700px;border-radius:50%;
+  background:radial-gradient(circle,rgba(139,92,246,.2) 0%,transparent 65%);
+  top:50%;left:50%;transform:translate(-50%,-50%);pointer-events:none;
+  animation:orb 5s ease-in-out infinite}
+@keyframes orb{0%,100%{transform:translate(-50%,-50%) scale(1)}50%{transform:translate(-50%,-50%) scale(1.08)}}
+.eye{display:inline-flex;align-items:center;gap:.5rem;
+  font-size:.75rem;letter-spacing:.14em;text-transform:uppercase;color:var(--v2);
+  border:1px solid rgba(6,182,212,.3);padding:.35rem 1rem;border-radius:99px;
+  margin-bottom:1.5rem;animation:fd .5s ease both}
+.eye span{width:5px;height:5px;border-radius:50%;background:var(--v2);animation:bk 1.6s infinite}
+@keyframes bk{0%,100%{opacity:1}50%{opacity:.2}}
+.hero h1{font-family:var(--dsp);font-size:clamp(2.5rem,7vw,5.5rem);
+  letter-spacing:-.03em;line-height:1.05;margin-bottom:1rem;
+  animation:fd .5s .08s ease both}
+.grad{background:linear-gradient(135deg,var(--v1) 0%,var(--v2) 45%,var(--v4) 100%);
+  -webkit-background-clip:text;-webkit-text-fill-color:transparent}
+.hero p{color:var(--muted);font-size:1.05rem;max-width:520px;margin:0 auto 2.5rem;
+  line-height:1.7;animation:fd .5s .15s ease both}
+.hbadges{display:flex;flex-wrap:wrap;gap:.7rem;justify-content:center;
+  animation:fd .5s .22s ease both}
+.hb{padding:.45rem 1.1rem;border-radius:99px;font-size:.82rem;font-weight:600;border:1px solid}
+.hb1{background:var(--v1g);border-color:rgba(139,92,246,.45);color:#c4b5fd}
+.hb2{background:var(--v2g);border-color:rgba(6,182,212,.45);color:#67e8f9}
+.hb3{background:var(--v3g);border-color:rgba(245,158,11,.45);color:#fcd34d}
+.hb4{background:var(--v4g);border-color:rgba(236,72,153,.45);color:#f9a8d4}
+@keyframes fd{from{opacity:0;transform:translateY(-18px)}to{opacity:1;transform:none}}
+
+/* ── SEC HEADER ── */
+.sh{text-align:center;padding:5rem 1.5rem 2.5rem;max-width:680px;margin:0 auto}
+.sh-lbl{font-size:.72rem;text-transform:uppercase;letter-spacing:.15em;color:var(--v2);margin-bottom:.6rem}
+.sh h2{font-family:var(--dsp);font-size:clamp(1.7rem,4vw,2.8rem);letter-spacing:-.025em;margin-bottom:.7rem}
+.sh p{color:var(--muted);font-size:.95rem;line-height:1.7}
+
+/* ── TOPIC CARDS (full deep-dive) ── */
+.topic-block{max-width:960px;margin:0 auto 4rem;padding:0 1.5rem}
+.tcard{background:var(--card);border:1px solid var(--border);border-radius:22px;overflow:hidden;margin-bottom:2rem}
+
+/* header band */
+.tcard-head{display:flex;align-items:center;gap:1.2rem;padding:1.5rem 2rem;
+  border-bottom:1px solid var(--border)}
+.tcard-icon{width:54px;height:54px;border-radius:14px;
+  display:flex;align-items:center;justify-content:center;font-size:1.6rem;flex-shrink:0}
+.tcard-meta h3{font-family:var(--dsp);font-size:1.35rem;margin-bottom:.2rem}
+.tcard-meta span{font-size:.78rem;color:var(--muted)}
+.tcard-presenter{margin-left:auto;text-align:right;flex-shrink:0}
+.tp-avatar{width:40px;height:40px;border-radius:50%;
+  display:flex;align-items:center;justify-content:center;
+  font-size:.85rem;font-weight:800;margin:0 auto .3rem}
+.tp-name{font-size:.78rem;font-weight:600}
+.tp-role{font-size:.7rem;color:var(--muted)}
+
+/* body grid */
+.tcard-body{display:grid;grid-template-columns:1fr 1fr;gap:0;
+  border-bottom:1px solid var(--border)}
+.tcol{padding:1.5rem 2rem;border-right:1px solid var(--border)}
+.tcol:last-child{border-right:none}
+.tcol h4{font-size:.82rem;text-transform:uppercase;letter-spacing:.1em;
+  margin-bottom:1rem;padding-bottom:.5rem;border-bottom:1px solid var(--border)}
+.tcol ul{list-style:none;display:flex;flex-direction:column;gap:.65rem}
+.tcol ul li{font-size:.88rem;color:var(--muted);line-height:1.55;
+  padding-left:1.2rem;position:relative}
+.tcol ul li::before{content:'▸';position:absolute;left:0}
+.tcol ul li strong{color:var(--text)}
+
+/* timeline inside card */
+.tl{display:flex;flex-direction:column;gap:.55rem}
+.tl-row{display:flex;gap:.8rem;align-items:flex-start}
+.tl-yr{font-size:.72rem;font-weight:700;padding:.2rem .55rem;border-radius:6px;
+  white-space:nowrap;min-width:52px;text-align:center;margin-top:1px;flex-shrink:0}
+.tl-txt{font-size:.85rem;color:var(--muted);line-height:1.5}
+
+/* speech steps inside card */
+.steps{display:flex;flex-direction:column;gap:.6rem;padding:1.5rem 2rem}
+.step-row{display:grid;grid-template-columns:38px 1fr auto;
+  align-items:center;gap:.9rem;
+  background:var(--card2);border:1px solid var(--border);
+  border-radius:12px;padding:.85rem 1rem;transition:border-color .2s}
+.step-row:hover{border-color:rgba(139,92,246,.4)}
+.snum{width:32px;height:32px;border-radius:50%;
+  display:flex;align-items:center;justify-content:center;
+  font-weight:700;font-size:.85rem}
+.step-row h5{font-size:.9rem;margin-bottom:.2rem}
+.step-row p{font-size:.8rem;color:var(--muted);line-height:1.5}
+.stime{font-size:.75rem;font-weight:600;white-space:nowrap;color:var(--v2)}
+
+/* prompts box */
+.prompts{display:grid;grid-template-columns:1fr 1fr;gap:.75rem;padding:1.5rem 2rem;
+  border-top:1px solid var(--border)}
+.prompt-box{background:var(--card2);border:1px solid var(--border);
+  border-radius:10px;padding:.9rem 1rem;
+  font-size:.82rem;color:var(--muted);font-style:italic;line-height:1.55}
+
+/* ── TEAM ── */
+.team-row{display:flex;flex-wrap:wrap;gap:1rem;justify-content:center;
+  max-width:900px;margin:0 auto;padding:0 1.5rem 5rem}
+.tmc{background:var(--card);border:1px solid var(--border);border-radius:18px;
+  padding:1.75rem 1.25rem;text-align:center;flex:1;min-width:155px;max-width:185px;
+  transition:transform .25s,border-color .25s}
+.tmc:hover{transform:translateY(-5px)}
+.tmc.star{border-color:rgba(139,92,246,.5);background:rgba(139,92,246,.05)}
+.tav{width:60px;height:60px;border-radius:50%;margin:0 auto 1rem;
+  display:flex;align-items:center;justify-content:center;
+  font-size:1.2rem;font-weight:800;color:#fff}
+.tmc h4{font-family:var(--dsp);font-size:1rem;margin-bottom:.25rem}
+.tmc-tool{font-size:.78rem;color:var(--muted);margin-bottom:.7rem}
+.tmc-badge{display:inline-block;font-size:.7rem;padding:.2rem .65rem;
+  border-radius:99px;border:1px solid var(--border);color:var(--muted)}
+.star .tmc-badge{background:rgba(139,92,246,.25);border-color:var(--v1);color:#c4b5fd}
+.star-lbl{font-size:.68rem;text-transform:uppercase;letter-spacing:.1em;
+  color:var(--v2);margin-top:.4rem}
+
+/* ── COLORS per tool ── */
+/* GEMINI = purple */
+.c1 .tcard-head{background:linear-gradient(135deg,rgba(139,92,246,.18),rgba(6,182,212,.08))}
+.c1 .tcard-icon{background:var(--v1g)}
+.c1 .tcol h4{color:var(--v1)}
+.c1 .tcol ul li::before{color:var(--v1)}
+.c1 .tl-yr{background:var(--v1g);color:#c4b5fd}
+.c1 .snum{background:var(--v1g);color:#c4b5fd}
+.c1 .step-row:hover{border-color:rgba(139,92,246,.5)}
+
+/* LOGO AI = cyan */
+.c2 .tcard-head{background:linear-gradient(135deg,rgba(6,182,212,.18),rgba(16,185,129,.08))}
+.c2 .tcard-icon{background:var(--v2g)}
+.c2 .tcol h4{color:var(--v2)}
+.c2 .tcol ul li::before{color:var(--v2)}
+.c2 .tl-yr{background:var(--v2g);color:#67e8f9}
+.c2 .snum{background:var(--v2g);color:#67e8f9}
+
+/* RECRAFT = amber */
+.c3 .tcard-head{background:linear-gradient(135deg,rgba(245,158,11,.18),rgba(239,68,68,.08))}
+.c3 .tcard-icon{background:var(--v3g)}
+.c3 .tcol h4{color:var(--v3)}
+.c3 .tcol ul li::before{color:var(--v3)}
+.c3 .tl-yr{background:var(--v3g);color:#fcd34d}
+.c3 .snum{background:var(--v3g);color:#fcd34d}
+
+/* IDEOGRAM = pink */
+.c4 .tcard-head{background:linear-gradient(135deg,rgba(236,72,153,.18),rgba(139,92,246,.08))}
+.c4 .tcard-icon{background:var(--v4g)}
+.c4 .tcol h4{color:var(--v4)}
+.c4 .tcol ul li::before{color:var(--v4)}
+.c4 .tl-yr{background:var(--v4g);color:#f9a8d4}
+.c4 .snum{background:var(--v4g);color:#f9a8d4}
+
+/* avatars */
+.av1{background:linear-gradient(135deg,#7c3aed,#06b6d4)}
+.av2{background:linear-gradient(135deg,#06b6d4,#10b981)}
+.av3{background:linear-gradient(135deg,#d97706,#fbbf24)}
+.av4{background:linear-gradient(135deg,#db2777,#f9a8d4)}
+.av5{background:linear-gradient(135deg,#10b981,#7c3aed)}
+
+/* reveal */
+.rev{opacity:0;transform:translateY(28px);transition:opacity .55s,transform .55s}
+.rev.vis{opacity:1;transform:none}
+
+/* footer */
+footer{text-align:center;padding:3rem 1.5rem;
+  border-top:1px solid var(--border);color:var(--muted);font-size:.83rem}
+footer strong{color:var(--text)}
+
+/* responsive */
+@media(max-width:700px){
+  .tcard-body{grid-template-columns:1fr}
+  .tcol{border-right:none;border-bottom:1px solid var(--border)}
+  .prompts{grid-template-columns:1fr}
+  .step-row{grid-template-columns:34px 1fr}.stime{display:none}
+  .tcard-presenter{display:none}
+  .nlinks{display:none}
+}
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nl">AI Logo Design</div>
+  <ul class="nlinks">
+    <li><a href="#gemini">Gemini</a></li>
+    <li><a href="#logoai">Logo AI</a></li>
+    <li><a href="#recraft">Recraft</a></li>
+    <li><a href="#ideogram">Ideogram</a></li>
+    <li><a href="#team">Team</a></li>
+  </ul>
+  <div class="ntags">
+    <div class="ntag">📅 Slot 8 · July 15</div>
+    <div class="ntag">Guru Nanak College</div>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-orb"></div>
+  <div class="eye"><span></span>BSc Computer Science · Guru Nanak College</div>
+  <h1>AI Tools for<br><span class="grad">Logo Design</span></h1>
+  <p>Slot 8 · July 15 · Exploring four powerful AI platforms that are transforming how brands create their identity — no design skills needed.</p>
+  <div class="hbadges">
+    <div class="hb hb1">🔮 Gemini AI — Magesh</div>
+    <div class="hb hb2">✨ Logo AI — Saravana</div>
+    <div class="hb hb3">🎨 Recraft AI — Dhanasekar</div>
+    <div class="hb hb4">💡 Ideogram AI — Bushan</div>
+  </div>
+</section>
+
+<!-- ===== GEMINI ===== -->
+<section id="gemini">
+  <div class="sh rev">
+    <div class="sh-lbl">Topic 1 · Magesh</div>
+    <h2>🔮 Gemini AI</h2>
+    <p>Google's most powerful multimodal AI — built to understand text, images, audio and video to help with creative tasks including logo ideation and brand design.</p>
+  </div>
+  <div class="topic-block">
+
+    <!-- INFO CARD -->
+    <div class="tcard c1 rev">
+      <div class="tcard-head">
+        <div class="tcard-icon">🔮</div>
+        <div class="tcard-meta">
+          <h3>Gemini AI</h3>
+          <span>by Google DeepMind · Launched December 6, 2023</span>
+        </div>
+        <div class="tcard-presenter">
+          <div class="tp-avatar av1">M</div>
+          <div class="tp-name">Magesh</div>
+          <div class="tp-role">Presenter</div>
+        </div>
+      </div>
+
+      <div class="tcard-body">
+        <div class="tcol">
+          <h4>🏢 Who Created It?</h4>
+          <ul>
+            <li><strong>Created by Google DeepMind</strong> — a merger of Google Brain + DeepMind in April 2023</li>
+            <li><strong>CEO:</strong> Demis Hassabis (DeepMind founder)</li>
+            <li><strong>Google CEO:</strong> Sundar Pichai gave strategic direction</li>
+            <li><strong>Core Contributor:</strong> Google co-founder Sergey Brin came out of retirement to help build it</li>
+            <li>Hundreds of engineers from Google Brain and DeepMind contributed</li>
+            <li>Headquartered in <strong>Mountain View, California, USA</strong> (and London, UK)</li>
+            <li>DeepMind was originally founded in 2010 by Demis Hassabis, Mustafa Suleyman, and Shane Legg</li>
+            <li>Google acquired DeepMind for <strong>$400 million in 2014</strong></li>
+          </ul>
+        </div>
+        <div class="tcol">
+          <h4>📅 Evolution & Timeline</h4>
+          <div class="tl">
+            <div class="tl-row"><div class="tl-yr">2010</div><div class="tl-txt">DeepMind founded by Demis Hassabis, Mustafa Suleyman & Shane Legg in London</div></div>
+            <div class="tl-row"><div class="tl-yr">2014</div><div class="tl-txt">Google acquires DeepMind for $400 million</div></div>
+            <div class="tl-row"><div class="tl-yr">Feb 2023</div><div class="tl-txt">Google launches Bard (AI chatbot) — the predecessor to Gemini</div></div>
+            <div class="tl-row"><div class="tl-yr">Apr 2023</div><div class="tl-txt">Google Brain + DeepMind merge to form <strong>Google DeepMind</strong></div></div>
+            <div class="tl-row"><div class="tl-yr">Dec 6, 2023</div><div class="tl-txt"><strong>Gemini 1.0 officially launched</strong> — Nano, Pro & Ultra versions released</div></div>
+            <div class="tl-row"><div class="tl-yr">Feb 2024</div><div class="tl-txt">Bard renamed to Gemini; Gemini Advanced (Ultra 1.0) launched</div></div>
+            <div class="tl-row"><div class="tl-yr">May 2024</div><div class="tl-txt">Gemini 1.5 Pro — massive 1 million token context window</div></div>
+            <div class="tl-row"><div class="tl-yr">Dec 2024</div><div class="tl-txt">Gemini 2.0 Flash — "agentic era" begins; native image & audio output</div></div>
+            <div class="tl-row"><div class="tl-yr">Mar 2025</div><div class="tl-txt">Gemini 2.5 Pro — first "thinking model" with chain-of-thought reasoning</div></div>
+            <div class="tl-row"><div class="tl-yr">Nov 2025</div><div class="tl-txt">Gemini 3 Pro launched — Google's most intelligent model to date</div></div>
+            <div class="tl-row"><div class="tl-yr">2026</div><div class="tl-txt">Gemini 3.1 Pro — integrated into iOS, Siri and Apple devices worldwide</div></div>
+          </div>
+        </div>
+        <div class="tcol">
+          <h4>⚡ What Gemini Can Do for Logo Design</h4>
+          <ul>
+            <li>Describe your brand in plain language → get instant logo concepts</li>
+            <li>Suggest color palettes with psychological meaning (e.g., blue = trust)</li>
+            <li>Recommend fonts and typography styles for your industry</li>
+            <li>Generate multiple style ideas: minimal, bold, vintage, futuristic</li>
+            <li>Critique and improve an existing logo — just upload a photo</li>
+            <li>Explain the meaning behind every design choice like a real designer</li>
+            <li>Compare logo styles across different competitor brands</li>
+            <li>Works in Tamil and other Indian languages too!</li>
+          </ul>
+        </div>
+        <div class="tcol">
+          <h4>📊 Key Facts</h4>
+          <ul>
+            <li><strong>Launched:</strong> December 6, 2023</li>
+            <li><strong>Made by:</strong> Google DeepMind</li>
+            <li><strong>Headquarters:</strong> Mountain View, California + London</li>
+            <li><strong>Type:</strong> Multimodal AI (text, image, audio, video, code)</li>
+            <li><strong>Models:</strong> Nano (on-device), Pro (everyday), Ultra (complex tasks)</li>
+            <li><strong>Free to use:</strong> gemini.google.com</li>
+            <li>Replaced Google Bard in February 2024</li>
+            <li>Available in 40+ languages including Tamil</li>
+            <li>Integrated into Gmail, Docs, Search, YouTube, Android</li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- SPEECH STEPS -->
+      <div style="padding:1.2rem 2rem .5rem;border-top:1px solid var(--border)">
+        <div style="font-size:.78rem;text-transform:uppercase;letter-spacing:.1em;color:var(--v1);margin-bottom:.75rem">🎤 Magesh — 10 Minute Speech Plan</div>
+      </div>
+      <div class="steps">
+        <div class="step-row">
+          <div class="snum">1</div>
+          <div>
+            <h5>Hook the Audience</h5>
+            <p>"Imagine typing one sentence and getting a professional logo in seconds. That's Gemini AI." Introduce yourself and topic confidently.</p>
+          </div>
+          <div class="stime">0–1 min</div>
+        </div>
+        <div class="step-row">
+          <div class="snum">2</div>
+          <div>
+            <h5>What is Gemini? Who Made It?</h5>
+            <p>Google DeepMind created it. Key people: Demis Hassabis (CEO), Sundar Pichai, Sergey Brin. Launched December 6, 2023. It's Google's smartest AI — replaces Bard.</p>
+          </div>
+          <div class="stime">1–3 min</div>
+        </div>
+        <div class="step-row">
+          <div class="snum">3</div>
+          <div>
+            <h5>Evolution of Gemini (Timeline)</h5>
+            <p>Walk through: DeepMind (2010) → Google acquires it (2014) → Google Brain merger (April 2023) → Gemini 1.0 launch (Dec 2023) → Gemini 2.5 → Gemini 3 today.</p>
+          </div>
+          <div class="stime">3–5 min</div>
+        </div>
+        <div class="step-row">
+          <div class="snum">4</div>
+          <div>
+            <h5>LIVE DEMO — Logo Design with Gemini</h5>
+            <p>Open gemini.google.com. Type: "Design a logo concept for our college CS club at Guru Nanak College. Suggest colors, fonts and meaning." Walk audience through the output.</p>
+          </div>
+          <div class="stime">5–8 min</div>
+        </div>
+        <div class="step-row">
+          <div class="snum">5</div>
+          <div>
+            <h5>Pros, Cons & Powerful Close</h5>
+            <p>Pros: Free, fast, multilingual, creative, explains reasoning. Cons: Needs Canva/Figma to export final image file. Close: "Gemini is like having Google's best designer in your pocket!"</p>
+          </div>
+          <div class="stime">8–10 min</div>
+        </div>
+      </div>
+
+      <!-- PROMPTS -->
+      <div style="padding:.8rem 2rem .5rem;border-top:1px solid var(--border)">
+        <div style="font-size:.78rem;text-transform:uppercase;letter-spacing:.1em;color:var(--v1);margin-bottom:.75rem">💬 Example Prompts to Show During Demo</div>
+      </div>
+      <div class="prompts">
+        <div class="prompt-box">"Design a minimalist logo concept for a tech startup called NovaSpark. Use blue and white. Make it look modern and trustworthy."</div>
+        <div class="prompt-box">"What color palette and font style should I use for a college Computer Science club logo? Explain the psychology behind each choice."</div>
+        <div class="prompt-box">"Create 3 different logo ideas for Guru Nanak College BSc CS department. Describe each one with its meaning."</div>
+        <div class="prompt-box">"How is Gemini AI better than a traditional designer for quick brand identity creation for startups?"</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== LOGO AI ===== -->
+<section id="logoai" style="background:rgba(6,182,212,.03);border-top:1px solid var(--border);border-bottom:1px solid var(--border)">
+  <div class="sh rev">
+    <div class="sh-lbl">Topic 2 · Saravana</div>
+    <h2>✨ Logo AI</h2>
+    <p>A dedicated AI-powered logo maker and brand identity platform — purpose-built so that anyone, even without design skills, can create a professional brand in minutes.</p>
+  </div>
+  <div class="topic-block">
+    <div class="tcard c2 rev">
+      <div class="tcard-head">
+        <div class="tcard-icon">✨</div>
+        <div class="tcard-meta">
+          <h3>Logo AI (logoai.com)</h3>
+          <span>Founded 2018 · Headquartered in Shanghai, China</span>
+        </div>
+        <div class="tcard-presenter">
+          <div class="tp-avatar av2">S</div>
+          <div class="tp-name">Saravana</div>
+          <div class="tp-role">Presenter</div>
+        </div>
+      </div>
+
+      <div class="tcard-body">
+        <div class="tcol">
+          <h4>🏢 Who Created It?</h4>
+          <ul>
+            <li><strong>CEO:</strong> Ping He — founder and leader of LogoAI.com</li>
+            <li>Founded in <strong>2018</strong> in Shanghai, China</li>
+            <li>Bootstrapped — grew to $2.9M revenue with only a 4-person team by 2024</li>
+            <li>Privately held — no outside investors; self-funded growth</li>
+            <li>Headquartered in <strong>Shanghai, China</strong></li>
+            <li>Has helped over <strong>9 million businesses</strong> create logos worldwide</li>
+            <li>Over 6.9 million brand logos created on the platform</li>
+            <li>Available globally at <strong>logoai.com</strong></li>
+          </ul>
+        </div>
+        <div class="tcol">
+          <h4>📅 Evolution & Timeline</h4>
+          <div class="tl">
+            <div class="tl-row"><div class="tl-yr">2018</div><div class="tl-txt">LogoAI.com founded by Ping He in Shanghai, China as a bootstrapped startup</div></div>
+            <div class="tl-row"><div class="tl-yr">2018–20</div><div class="tl-txt">AI engine trained on thousands of professional logo designs and design best practices</div></div>
+            <div class="tl-row"><div class="tl-yr">2020</div><div class="tl-txt">Platform grows to serve thousands of small businesses globally with brand kits</div></div>
+            <div class="tl-row"><div class="tl-yr">2021</div><div class="tl-txt">Added matching business cards, social media templates and Word/PPT brand assets</div></div>
+            <div class="tl-row"><div class="tl-yr">2022</div><div class="tl-txt">Crossed 20,000 businesses served; expanded to multiple logo style categories</div></div>
+            <div class="tl-row"><div class="tl-yr">2023</div><div class="tl-txt">Reached $2.9M annual revenue with just 4 employees — a remarkable bootstrapped success</div></div>
+            <div class="tl-row"><div class="tl-yr">2024</div><div class="tl-txt">Added AI Icon Generator, mockup tools for apparel and signage, brand automation</div></div>
+            <div class="tl-row"><div class="tl-yr">2025</div><div class="tl-txt">9 million+ businesses served; 6.9 million logos created on the platform</div></div>
+          </div>
+        </div>
+        <div class="tcol">
+          <h4>⚡ What Logo AI Does for Logo Design</h4>
+          <ul>
+            <li>Enter your <strong>business name</strong> + industry → AI generates dozens of logos instantly</li>
+            <li>AI engine trained specifically on logo data and design best practices</li>
+            <li>Generates unique logos — <strong>not fixed templates</strong>, every design is new</li>
+            <li>Download your logo in <strong>JPG, PNG, PDF, SVG</strong> (vector) formats</li>
+            <li>Full brand kit: business cards, letterheads, social media posts included</li>
+            <li>Customize: change fonts, colors, symbols, layouts with a simple editor</li>
+            <li>Preview your logo on mugs, t-shirts, storefronts and more</li>
+            <li>Commercial usage rights included — you own the logo you create</li>
+          </ul>
+        </div>
+        <div class="tcol">
+          <h4>📊 Key Facts</h4>
+          <ul>
+            <li><strong>Founded:</strong> 2018</li>
+            <li><strong>Made by:</strong> Ping He (CEO) — bootstrapped startup</li>
+            <li><strong>Headquarters:</strong> Shanghai, China</li>
+            <li><strong>Website:</strong> logoai.com</li>
+            <li><strong>Users served:</strong> 9 million+ businesses worldwide</li>
+            <li><strong>Logos created:</strong> 6.9 million and growing</li>
+            <li>Team size: only <strong>4 employees</strong> as of 2024</li>
+            <li>Revenue: <strong>$2.9 million</strong> by 2024 — bootstrapped success</li>
+            <li>Competitors: Canva, Looka, Tailor Brands</li>
+          </ul>
+        </div>
+      </div>
+
+      <div style="padding:1.2rem 2rem .5rem;border-top:1px solid var(--border)">
+        <div style="font-size:.78rem;text-transform:uppercase;letter-spacing:.1em;color:var(--v2);margin-bottom:.75rem">🎤 Saravana — 10 Minute Speech Plan</div>
+      </div>
+      <div class="steps">
+        <div class="step-row">
+          <div class="snum">1</div>
+          <div>
+            <h5>Strong Opening</h5>
+            <p>"What if you could create a complete brand identity — logo, business card, social media kit — in under 5 minutes, for free?" Introduce Logo AI and yourself.</p>
+          </div>
+          <div class="stime">0–1 min</div>
+        </div>
+        <div class="step-row">
+          <div class="snum">2</div>
+          <div>
+            <h5>What is Logo AI? Who Made It?</h5>
+            <p>Built by Ping He in Shanghai, China in 2018. Bootstrapped to $2.9M revenue with just 4 people. Purpose: make professional logo design accessible to everyone.</p>
+          </div>
+          <div class="stime">1–3 min</div>
+        </div>
+        <div class="step-row">
+          <div class="snum">3</div>
+          <div>
+            <h5>Evolution — From Startup to 9 Million Users</h5>
+            <p>2018 founded → AI trained on real logos → 2022 brand kits added → 2024 added icon generator and mockup tools → today serves 9 million+ businesses worldwide.</p>
+          </div>
+          <div class="stime">3–5 min</div>
+        </div>
+        <div class="step-row">
+          <div class="snum">4</div>
+          <div>
+            <h5>LIVE DEMO on logoai.com</h5>
+            <p>Go to logoai.com. Enter "Guru Nanak CS Club" → select education industry → choose a style → show the AI generating logos instantly. Demonstrate brand kit download.</p>
+          </div>
+          <div class="stime">5–8 min</div>
+        </div>
+        <div class="step-row">
+          <div class="snum">5</div>
+          <div>
+            <h5>Pros, Cons & Conclusion</h5>
+            <p>Pros: Fast, complete brand kit, vector files, free to try. Cons: Less artistic control than professional tools. Close: "Logo AI turned a 4-person team into a $2.9M brand platform!"</p>
+          </div>
+          <div class="stime">8–10 min</div>
+        </div>
+      </div>
+      <div style="padding:.8rem 2rem .5rem;border-top:1px solid var(--border)">
+        <div style="font-size:.78rem;text-transform:uppercase;letter-spacing:.1em;color:var(--v2);margin-bottom:.75rem">💬 Key Points to Highlight in Demo</div>
+      </div>
+      <div class="prompts">
+        <div class="prompt-box">Show how you type a business name and the AI generates 50+ unique logo options in seconds — not templates, truly unique designs each time.</div>
+        <div class="prompt-box">Demonstrate the brand kit: one click generates matching business card, social media header, letterhead, Word template — all with your new logo.</div>
+        <div class="prompt-box">Show the mockup generator: preview your logo on a coffee mug, t-shirt, signage or website — helps visualize the real-world brand look.</div>
+        <div class="prompt-box">Highlight the file download options: PNG, JPG, PDF, and SVG vector file — suitable for anything from websites to billboards at any size.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== RECRAFT AI ===== -->
+<section id="recraft">
+  <div class="sh rev">
+    <div class="sh-lbl">Topic 3 · Dhanasekar</div>
+    <h2>🎨 Recraft AI</h2>
+    <p>A professional-grade AI design platform that produces both raster images and true SVG vector graphics — the only AI that beat Midjourney and DALL-E on quality benchmarks.</p>
+  </div>
+  <div class="topic-block">
+    <div class="tcard c3 rev">
+      <div class="tcard-head">
+        <div class="tcard-icon">🎨</div>
+        <div class="tcard-meta">
+          <h3>Recraft AI</h3>
+          <span>by Anna Veronika Dorogush · Founded 2022 · San Francisco, USA</span>
+        </div>
+        <div class="tcard-presenter">
+          <div class="tp-avatar av3">D</div>
+          <div class="tp-name">Dhanasekar</div>
+          <div class="tp-role">Presenter</div>
+        </div>
+      </div>
+
+      <div class="tcard-body">
+        <div class="tcol">
+          <h4>🏢 Who Created It?</h4>
+          <ul>
+            <li><strong>Founder & CEO:</strong> Anna Veronika Dorogush — machine learning scientist</li>
+            <li>Before Recraft, she created <strong>CatBoost</strong> — a famous ML framework used at Yandex (Russia's Google)</li>
+            <li>Also worked at <strong>Google and Microsoft</strong> before founding Recraft</li>
+            <li>A solo female founder in the male-dominated AI startup world</li>
+            <li>Holds an MSc in Applied Mathematics from <strong>Lomonosov Moscow State University</strong></li>
+            <li>Founded in <strong>2022</strong>, headquartered in <strong>San Francisco, California, USA</strong></li>
+            <li>Clients include Netflix, HubSpot, Amazon, NVIDIA, Salesforce and Uber</li>
+          </ul>
+        </div>
+        <div class="tcol">
+          <h4>📅 Evolution & Timeline</h4>
+          <div class="tl">
+            <div class="tl-row"><div class="tl-yr">2022</div><div class="tl-txt">Recraft founded by Anna Veronika Dorogush; operated in stealth building the AI model</div></div>
+            <div class="tl-row"><div class="tl-yr">May 31, 2023</div><div class="tl-txt"><strong>Public launch on Product Hunt</strong> — world's first AI to generate true SVG vector graphics from text</div></div>
+            <div class="tl-row"><div class="tl-yr">Jan 2024</div><div class="tl-txt">Raised <strong>$12M Series A</strong> from Khosla Ventures to expand model development</div></div>
+            <div class="tl-row"><div class="tl-yr">2024</div><div class="tl-txt">Released V2 model — better image quality, improved style controls and brand consistency</div></div>
+            <div class="tl-row"><div class="tl-yr">Oct 2024</div><div class="tl-txt"><strong>V3 (Red Panda)</strong> tops the global AI image leaderboard — beats Midjourney and DALL-E 3</div></div>
+            <div class="tl-row"><div class="tl-yr">May 2025</div><div class="tl-txt">Raised <strong>$30M Series B</strong> from Accel; now 7 million users in 200+ countries</div></div>
+            <div class="tl-row"><div class="tl-yr">Dec 2025</div><div class="tl-txt">Agentic Mode: conversational AI interface — refine designs through natural language chat</div></div>
+            <div class="tl-row"><div class="tl-yr">Feb 2026</div><div class="tl-txt">V4 released — "ground-up rebuild" focused on design taste and professional aesthetics</div></div>
+          </div>
+        </div>
+        <div class="tcol">
+          <h4>⚡ What Recraft Does for Logo Design</h4>
+          <ul>
+            <li>Generate logos as <strong>real SVG vector files</strong> — scalable to any size without blur</li>
+            <li>Style control: set a visual style and all outputs stay consistent — perfect for branding</li>
+            <li>Precise <strong>logo placement control</strong> — place logo exactly where it needs to be in any image</li>
+            <li>Create icons, illustrations, 3D images, and brand visuals all in one tool</li>
+            <li>Infinite canvas editor — design workspace like Figma but AI-powered</li>
+            <li>Style remixing — blend your reference image style with AI generation</li>
+            <li>Download in SVG, PNG, PDF, TIFF (300 DPI) — print-ready quality</li>
+            <li>Used by Netflix, Amazon, HubSpot, NVIDIA design teams</li>
+          </ul>
+        </div>
+        <div class="tcol">
+          <h4>📊 Key Facts</h4>
+          <ul>
+            <li><strong>Founded:</strong> 2022</li>
+            <li><strong>Made by:</strong> Anna Veronika Dorogush (CEO & Founder)</li>
+            <li><strong>Headquarters:</strong> San Francisco, California, USA</li>
+            <li><strong>Website:</strong> recraft.ai</li>
+            <li><strong>Users:</strong> 7 million+ in 200+ countries</li>
+            <li><strong>Total funding:</strong> $42 million (Series A + B)</li>
+            <li>V3 model beat Midjourney with <strong>72% win rate</strong> on benchmarks</li>
+            <li>Only AI to generate true <strong>SVG vector graphics</strong> from text prompts</li>
+            <li>Competitors: Midjourney, DALL-E, Adobe Firefly, Stable Diffusion</li>
+          </ul>
+        </div>
+      </div>
+
+      <div style="padding:1.2rem 2rem .5rem;border-top:1px solid var(--border)">
+        <div style="font-size:.78rem;text-transform:uppercase;letter-spacing:.1em;color:var(--v3);margin-bottom:.75rem">🎤 Dhanasekar — 10 Minute Speech Plan</div>
+      </div>
+      <div class="steps">
+        <div class="step-row">
+          <div class="snum">1</div>
+          <div>
+            <h5>Eye-Catching Opening</h5>
+            <p>"Recraft AI is the only tool that beat Midjourney — AND it's built by a woman who used to be a professional model while studying mathematics!" Hook audience with that unique story.</p>
+          </div>
+          <div class="stime">0–1 min</div>
+        </div>
+        <div class="step-row">
+          <div class="snum">2</div>
+          <div>
+            <h5>Who Created It & The Origin Story</h5>
+            <p>Anna Veronika Dorogush — Russian mathematician, ex-Yandex, ex-Google, ex-Microsoft. Founded Recraft in 2022 in stealth. World's first AI-to-SVG tool. Launched May 31, 2023 on Product Hunt.</p>
+          </div>
+          <div class="stime">1–3 min</div>
+        </div>
+        <div class="step-row">
+          <div class="snum">3</div>
+          <div>
+            <h5>Evolution: V1 → V2 → V3 (Red Panda) → V4</h5>
+            <p>V1 was world's first text-to-SVG. V2 improved quality. V3 "Red Panda" beat Midjourney in Oct 2024. $30M raised. V4 in 2026 — rebuilt from scratch for design excellence.</p>
+          </div>
+          <div class="stime">3–5 min</div>
+        </div>
+        <div class="step-row">
+          <div class="snum">4</div>
+          <div>
+            <h5>LIVE DEMO on recraft.ai</h5>
+            <p>Go to recraft.ai. Type a logo prompt. Show the vector output and SVG download. Show style consistency — generate 3 images in the same brand style. Show infinite canvas editor.</p>
+          </div>
+          <div class="stime">5–8 min</div>
+        </div>
+        <div class="step-row">
+          <div class="snum">5</div>
+          <div>
+            <h5>Pros, Cons & Memorable Close</h5>
+            <p>Pros: True SVG vectors, beat Midjourney, brand style consistency, professional quality. Cons: More complex than simple logo makers. Close: "Recraft proves AI can match — and beat — the best human designers."</p>
+          </div>
+          <div class="stime">8–10 min</div>
+        </div>
+      </div>
+      <div style="padding:.8rem 2rem .5rem;border-top:1px solid var(--border)">
+        <div style="font-size:.78rem;text-transform:uppercase;letter-spacing:.1em;color:var(--v3);margin-bottom:.75rem">💬 Key Points to Show in Demo</div>
+      </div>
+      <div class="prompts">
+        <div class="prompt-box">Generate a clean, minimalist tech logo using vector mode — show that the SVG file is scalable (zoom in 1000x and it stays perfectly sharp, unlike PNG).</div>
+        <div class="prompt-box">Demonstrate style consistency: create a logo, an icon, and a banner — all in the same visual style. Perfect for brand identity across different materials.</div>
+        <div class="prompt-box">Show the V3 benchmark win: "In October 2024, Recraft V3 (nicknamed Red Panda) topped the global AI image leaderboard with a 72% win rate over Midjourney and DALL-E 3."</div>
+        <div class="prompt-box">Show logo placement control — place a logo exactly in a corner of a mockup image. Competitors cannot do this accurately; Recraft was first to solve it.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== IDEOGRAM AI ===== -->
+<section id="ideogram" style="background:rgba(236,72,153,.03);border-top:1px solid var(--border);border-bottom:1px solid var(--border)">
+  <div class="sh rev">
+    <div class="sh-lbl">Topic 4 · Bushan</div>
+    <h2>💡 Ideogram AI</h2>
+    <p>The AI that solved typography — Ideogram is the first AI image generator to render text inside images accurately, making it ideal for wordmark logos and text-based brand designs.</p>
+  </div>
+  <div class="topic-block">
+    <div class="tcard c4 rev">
+      <div class="tcard-head">
+        <div class="tcard-icon">💡</div>
+        <div class="tcard-meta">
+          <h3>Ideogram AI</h3>
+          <span>by Mohammad Norouzi, William Chan, Chitwan Saharia & Jonathan Ho · Founded 2022 · Toronto, Canada</span>
+        </div>
+        <div class="tcard-presenter">
+          <div class="tp-avatar av4">B</div>
+          <div class="tp-name">Bushan</div>
+          <div class="tp-role">Presenter</div>
+        </div>
+      </div>
+
+      <div class="tcard-body">
+        <div class="tcol">
+          <h4>🏢 Who Created It?</h4>
+          <ul>
+            <li><strong>CEO:</strong> Mohammad Norouzi — former Google Brain research scientist</li>
+            <li><strong>CTO:</strong> William Chan — also ex-Google Brain</li>
+            <li><strong>Co-founders:</strong> Chitwan Saharia and Jonathan Ho — both ex-Google Brain</li>
+            <li>All 4 founders previously worked on <strong>Google's Imagen</strong> — Google's text-to-image AI</li>
+            <li>Also contributed to <strong>Denoising Diffusion Models</strong> — the tech behind modern AI images</li>
+            <li>Founded in <strong>2022</strong>, based in <strong>Toronto, Canada</strong></li>
+            <li>Previously the company was known as <strong>Mobius AI</strong> before renaming to Ideogram</li>
+            <li>Investors include AI legends: Jeff Dean (Google AI chief) and Andrej Karpathy (ex-Tesla AI)</li>
+          </ul>
+        </div>
+        <div class="tcol">
+          <h4>📅 Evolution & Timeline</h4>
+          <div class="tl">
+            <div class="tl-row"><div class="tl-yr">2022</div><div class="tl-txt">4 Google Brain researchers quit Google and found Ideogram AI (then called Mobius AI) in Toronto</div></div>
+            <div class="tl-row"><div class="tl-yr">Aug 22, 2023</div><div class="tl-txt"><strong>Public launch</strong> with model v0.1 — raised $16.5M seed from Andreessen Horowitz (a16z) & Index Ventures</div></div>
+            <div class="tl-row"><div class="tl-yr">Late 2023</div><div class="tl-txt">90,000 users in first week; 1.5 million images generated immediately; went viral for text accuracy</div></div>
+            <div class="tl-row"><div class="tl-yr">Feb 2024</div><div class="tl-txt">Ideogram 1.0 released — raised <strong>$80M Series A</strong>; added Magic Prompt, photorealism, tier subscriptions</div></div>
+            <div class="tl-row"><div class="tl-yr">Aug 2024</div><div class="tl-txt">Ideogram 2.0 — added Realistic, Design, 3D, Anime styles; much better text accuracy</div></div>
+            <div class="tl-row"><div class="tl-yr">Feb 2025</div><div class="tl-txt">Ideogram 2a — speed-optimised model for fast graphic design and photography generation</div></div>
+            <div class="tl-row"><div class="tl-yr">Mar 2025</div><div class="tl-txt">Ideogram 3.0 — improved realism, style reference, random style; 40+ employees by now</div></div>
+            <div class="tl-row"><div class="tl-yr">Jun 3, 2026</div><div class="tl-txt">Ideogram 4.0 released — world's strongest open-source image generation model</div></div>
+          </div>
+        </div>
+        <div class="tcol">
+          <h4>⚡ What Ideogram Does for Logo Design</h4>
+          <ul>
+            <li><strong>World's best text-in-image rendering</strong> — create logos with accurate, readable brand names</li>
+            <li>Create wordmark logos (logos made of styled text) effortlessly</li>
+            <li>Design posters, banners and marketing visuals with perfect spelling</li>
+            <li>Magic Prompt feature: AI auto-improves your prompt for better results</li>
+            <li>Multiple styles: Realistic, Design, 3D, Anime, Illustration — great variety</li>
+            <li>Style Reference: upload an image and Ideogram matches its aesthetic</li>
+            <li>Remix feature: take any existing design and iterate/modify it</li>
+            <li>Supports logos in Tamil, Chinese, Japanese and other complex scripts accurately</li>
+          </ul>
+        </div>
+        <div class="tcol">
+          <h4>📊 Key Facts</h4>
+          <ul>
+            <li><strong>Founded:</strong> 2022 (as Mobius AI)</li>
+            <li><strong>Made by:</strong> Mohammad Norouzi (CEO), William Chan (CTO), Chitwan Saharia, Jonathan Ho</li>
+            <li><strong>Headquarters:</strong> Toronto, Ontario, Canada</li>
+            <li><strong>Website:</strong> ideogram.ai</li>
+            <li><strong>Total funding:</strong> $96.5 million (seed + Series A)</li>
+            <li>90,000 users signed up in the <strong>first week</strong> of launch</li>
+            <li>Free plan: unlimited daily generations available</li>
+            <li>Solved the #1 AI design problem: accurate text inside images</li>
+            <li>Before Ideogram: DALL-E text accuracy was only <strong>~30%</strong>. Ideogram: near 100%</li>
+          </ul>
+        </div>
+      </div>
+
+      <div style="padding:1.2rem 2rem .5rem;border-top:1px solid var(--border)">
+        <div style="font-size:.78rem;text-transform:uppercase;letter-spacing:.1em;color:var(--v4);margin-bottom:.75rem">🎤 Bushan — 10 Minute Speech Plan</div>
+      </div>
+      <div class="steps">
+        <div class="step-row">
+          <div class="snum">1</div>
+          <div>
+            <h5>Powerful Opening with a Problem</h5>
+            <p>"Before Ideogram, every AI tool would spell your logo name wrong. DALL-E had only 30% text accuracy. Ideogram was built to fix that." Immediately show a before/after comparison.</p>
+          </div>
+          <div class="stime">0–1 min</div>
+        </div>
+        <div class="step-row">
+          <div class="snum">2</div>
+          <div>
+            <h5>Who Created It & Their Google Background</h5>
+            <p>Four Google Brain scientists — Mohammad Norouzi, William Chan, Chitwan Saharia, Jonathan Ho. They built Google's own Imagen before leaving to start Ideogram in Toronto, Canada in 2022.</p>
+          </div>
+          <div class="stime">1–3 min</div>
+        </div>
+        <div class="step-row">
+          <div class="snum">3</div>
+          <div>
+            <h5>Evolution: v0.1 → v1.0 → v2.0 → v3.0 → v4.0</h5>
+            <p>Aug 2023 launch → 90k users in 1st week → $80M raised (2024) → Ideogram 2.0 with multiple styles → 3.0 with Style Reference → June 2026: v4.0 open-source launch.</p>
+          </div>
+          <div class="stime">3–5 min</div>
+        </div>
+        <div class="step-row">
+          <div class="snum">4</div>
+          <div>
+            <h5>LIVE DEMO on ideogram.ai</h5>
+            <p>Go to ideogram.ai. Create a wordmark logo: type "Create a stylish logo for Guru Nanak College" in Design style. Show how the text is readable and accurate. Use Magic Prompt feature.</p>
+          </div>
+          <div class="stime">5–8 min</div>
+        </div>
+        <div class="step-row">
+          <div class="snum">5</div>
+          <div>
+            <h5>Pros, Cons & Strong Conclusion</h5>
+            <p>Pros: Best text rendering, free plan, multiple styles, Magic Prompt, Style Reference. Cons: Not a vector output (raster only). Close: "Ideogram gave text a voice inside images — and changed logo design forever."</p>
+          </div>
+          <div class="stime">8–10 min</div>
+        </div>
+      </div>
+      <div style="padding:.8rem 2rem .5rem;border-top:1px solid var(--border)">
+        <div style="font-size:.78rem;text-transform:uppercase;letter-spacing:.1em;color:var(--v4);margin-bottom:.75rem">💬 Key Points to Show in Demo</div>
+      </div>
+      <div class="prompts">
+        <div class="prompt-box">Create a wordmark logo: "Create a modern wordmark logo for 'NovaTech AI' with clean sans-serif typography, blue gradient, white background, minimal design." Show perfect text spelling.</div>
+        <div class="prompt-box">Demonstrate the Magic Prompt feature — type a short prompt and show how Ideogram's AI expands it into a detailed, professional prompt automatically for better results.</div>
+        <div class="prompt-box">Show Style Reference: upload any logo you like as a reference image. Ideogram will generate new logos in the same visual style — powerful for brand consistency.</div>
+        <div class="prompt-box">Compare DALL-E vs Ideogram text accuracy side-by-side. Old AI: garbled letters in logos. Ideogram: pixel-perfect text. This visual comparison will wow your audience.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== TEAM ===== -->
+<section id="team">
+  <div class="sh rev">
+    <div class="sh-lbl">Slot 8 · BSc CS · Guru Nanak College</div>
+    <h2>👥 Our Team</h2>
+    <p>Five BSc Computer Science students presenting on how AI is revolutionising logo design and brand identity.</p>
+  </div>
+  <div class="team-row">
+    <div class="tmc star rev">
+      <div class="tav av1">M</div>
+      <h4>Magesh</h4>
+      <div class="tmc-tool">Gemini AI</div>
+      <div class="tmc-badge">🔮 Gemini AI</div>
+      <div class="star-lbl">★ Presenter 1</div>
+    </div>
+    <div class="tmc rev">
+      <div class="tav av2">S</div>
+      <h4>Saravana</h4>
+      <div class="tmc-tool">Logo AI</div>
+      <div class="tmc-badge">✨ Logo AI</div>
+    </div>
+    <div class="tmc rev">
+      <div class="tav av3">D</div>
+      <h4>Dhanasekar</h4>
+      <div class="tmc-tool">Recraft AI</div>
+      <div class="tmc-badge">🎨 Recraft AI</div>
+    </div>
+    <div class="tmc rev">
+      <div class="tav av4">B</div>
+      <h4>Bushan</h4>
+      <div class="tmc-tool">Ideogram AI</div>
+      <div class="tmc-badge">💡 Ideogram AI</div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <p style="margin-bottom:.4rem"><strong>Slot 8 · July 15 · AI Tools for Logo Design</strong></p>
+  <p>BSc Computer Science · <strong>Guru Nanak College</strong></p>
+  <p style="margin-top:.4rem;font-size:.76rem">Magesh (Gemini) · Saravana (Logo AI) · Dhanasekar (Recraft) · Bushan (Ideogram)</p>
+</footer>
+
+<script>
+const els=document.querySelectorAll('.rev');
+const obs=new IntersectionObserver((entries)=>{
+  entries.forEach((e,i)=>{
+    if(e.isIntersecting){
+      setTimeout(()=>e.target.classList.add('vis'),i*55);
+      obs.unobserve(e.target);
+    }
+  });
+},{threshold:.08});
+els.forEach(r=>obs.observe(r));
+</script>
+</body>
+</html>
